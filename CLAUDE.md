@@ -33,11 +33,12 @@ The root `setup.sh` delegates to per-module `setup.sh` scripts (`dotfiles/`, `nv
 - Plugin specs live in `lua/plugins/` (imported via `{ import = "plugins" }`)
 - Plugin configs live in `lua/plugin/*.lua` (loaded explicitly from `init.lua`)
 - LSP servers managed by Mason; configured in `lua/plugin/lsp.lua`
+- Theme: oxocarbon with Coldcarbon overrides (`lua/plugin/theme.lua`)
 - Leader key: `<Space>`
 
 ### Ghostty (`ghostty/`)
 - Single config file at `ghostty/config`
-- Theme: Jellybeans, Font: JetBrains Mono
+- Theme: custom "Coldcarbon" palette (true black), Font: JetBrains Mono
 
 ### Git (`git/`)
 - `git/ignore` — global gitignore

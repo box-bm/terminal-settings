@@ -61,7 +61,6 @@ map("n", "<C-S-l>", ":vertical resize +2<CR>", { desc = "Increase window width" 
 -- ============================================================================
 map("n", "<S-h>", ":bprevious<CR>", { desc = "Previous buffer" })
 map("n", "<S-l>", ":bnext<CR>", { desc = "Next buffer" })
-map("n", "<leader>bd", ":bdelete<CR>", { desc = "Delete buffer" })
 
 -- ============================================================================
 -- Text Editing

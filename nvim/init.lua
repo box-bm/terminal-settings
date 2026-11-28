@@ -56,6 +56,16 @@ opt.pumheight = 10 -- Limit popup menu height
 -- Mouse disabled: use keyboard navigation
 opt.mouse = ""
 
+-- Markdown: wrap long lines on word boundaries
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = "markdown",
+	callback = function()
+		vim.opt_local.wrap = true
+		vim.opt_local.linebreak = true
+		vim.opt_local.breakindent = true
+	end,
+})
+
 -- Misc
 opt.hidden = true
 opt.showmode = false

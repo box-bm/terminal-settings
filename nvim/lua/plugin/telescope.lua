@@ -115,9 +115,6 @@ telescope.setup({
 
 local map = vim.keymap.set
 
--- Which-key group label
-map("n", "<leader>f", "", { desc = "+Find/Search" })
-
 -- ============================================================================
 -- File Finding
 -- ============================================================================
@@ -146,9 +143,9 @@ map("n", "<leader>fk", builtin.keymaps, { desc = "Keymaps" })
 -- ============================================================================
 -- Git Integration
 -- ============================================================================
-map("n", "<leader>fgc", builtin.git_commits, { desc = "Git Commits" })
-map("n", "<leader>fgs", builtin.git_status, { desc = "Git Status" })
-map("n", "<leader>fgb", builtin.git_branches, { desc = "Git Branches" })
+map("n", "<leader>gc", builtin.git_commits, { desc = "Git Commits" })
+map("n", "<leader>gs", builtin.git_status, { desc = "Git Status" })
+map("n", "<leader>gB", builtin.git_branches, { desc = "Git Branches" })
 
 -- ============================================================================
 -- LSP & Diagnostics

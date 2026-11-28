@@ -9,10 +9,9 @@ return {
 	{ "nvim-mini/mini.nvim", version = "*" },
 
 	{
-		"mason-org/mason-lspconfig.nvim",
-		opts = {},
+		"mason-org/mason-lspconfig.nvim", -- set up in plugin/lsp.lua
 		dependencies = {
-			{ "mason-org/mason.nvim", opts = {} },
+			"mason-org/mason.nvim",
 			"neovim/nvim-lspconfig",
 		},
 	},
@@ -48,7 +47,7 @@ return {
 	},
 	-- Find
 	{
-		"nvim-telescope/telescope.nvim",
+		"nvim-telescope/telescope.nvim", version = '*',
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 			-- optional but recommended
@@ -139,6 +138,9 @@ return {
 	{
 		"folke/which-key.nvim", -- For displaying possible keybindings
 		event = "VeryLazy",
+		opts = {
+			spec = { { "<leader>f", group = "Find/Search" } },
+		},
 		keys = {
 			{
 				"<leader>?",
@@ -178,11 +180,14 @@ return {
 	},
 
 	{
-		"echasnovski/mini.bufremove", -- For buffer removal
-	},
-	{
 		"mg979/vim-visual-multi", -- For multicursor
 		branch = "master",
+	},
+	{
+		"MeanderingProgrammer/render-markdown.nvim", -- Rendered Markdown in the buffer
+		ft = { "markdown" },
+		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+		opts = {},
 	},
 	{
 		"3rd/image.nvim", -- Inline image rendering via Kitty graphics protocol

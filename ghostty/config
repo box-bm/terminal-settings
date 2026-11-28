@@ -36,9 +36,11 @@ background-blur-radius = 0
 
 # --- Window ---
 window-padding-color = background
-unfocused-split-opacity = 1
+unfocused-split-opacity = 0.85
+split-divider-color = #33b1ff
 
 # --- Behavior ---
 mouse-hide-while-typing = true
-copy-on-select = false
+copy-on-select = none
 shell-integration = detect
+macos-titlebar-style = tabs
