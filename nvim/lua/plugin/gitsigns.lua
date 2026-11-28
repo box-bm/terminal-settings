@@ -47,11 +47,11 @@ vim.keymap.set("n", "<leader>gb", function()
 end, { desc = "Toggle git blame line" })
 
 vim.keymap.set("n", "]h", function()
-	require("gitsigns").next_hunk()
+	require("gitsigns").nav_hunk("next")
 end, { desc = "Next git hunk" })
 
 vim.keymap.set("n", "[h", function()
-	require("gitsigns").prev_hunk()
+	require("gitsigns").nav_hunk("prev")
 end, { desc = "Prev git hunk" })
 
 vim.keymap.set("n", "<leader>gp", function()

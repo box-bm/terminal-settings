@@ -2,27 +2,15 @@
 -- LSP (Language Server Protocol) Configuration
 -- ============================================================================
 
+-- Completion capabilities from nvim-cmp, applied to every server
+vim.lsp.config("*", {
+	capabilities = require("cmp_nvim_lsp").default_capabilities(),
+})
+
 -- Mason
 require("mason").setup()
 
-require("mason-lspconfig").setup({
-	ensure_installed = {
-		"ts_ls",
-		"jsonls",
-		"kotlin_language_server",
-		"yamlls",
-		"marksman",
-		"html",
-		"cssls",
-		"ruby_lsp",
-		"pyright",
-		"lua_ls",
-		"rust_analyzer",
-		"sqlls",
-	},
-})
-
--- Enable LSP servers (new API)
+-- mason-lspconfig enables installed servers automatically (automatic_enable)
 local servers = {
 	"ts_ls",
 	"jsonls",
@@ -38,9 +26,24 @@ local servers = {
 	"sqlls",
 }
 
-for _, server in ipairs(servers) do
-	vim.lsp.enable(server)
-end
+require("mason-lspconfig").setup({
+	ensure_installed = servers,
+	-- stylua and ruff also ship LSP modes; conform and nvim-lint already run them
+	automatic_enable = { exclude = { "stylua", "ruff" } },
+})
+
+-- Formatters and linters used by conform.nvim and nvim-lint
+local tools = { "prettier", "stylua", "eslint_d", "ruff" }
+local registry = require("mason-registry")
+
+registry.refresh(function()
+	for _, name in ipairs(tools) do
+		local ok, pkg = pcall(registry.get_package, name)
+		if ok and not pkg:is_installed() and not pkg:is_installing() then
+			pkg:install()
+		end
+	end
+end)
 
 -- Dart LSP (manual config)
 vim.lsp.config.dartls = {
@@ -64,7 +67,7 @@ vim.diagnostic.config({
 		focusable = false,
 		style = "minimal",
 		border = "rounded",
-		source = "always",
+		source = true,
 		header = "",
 		prefix = "",
 	},
@@ -78,7 +81,7 @@ vim.api.nvim_create_autocmd("CursorHold", {
 			close_events = { "BufLeave", "CursorMoved", "InsertEnter", "FocusLost" },
 			scope = "cursor",
 			border = "rounded",
-			source = "always",
+			source = true,
 			prefix = " ",
 		}
 		vim.diagnostic.open_float(nil, opts)
@@ -91,12 +94,10 @@ vim.api.nvim_create_autocmd("CursorHold", {
 
 local map = vim.keymap.set
 
--- Navigation
+-- Navigation (references, implementation and type definition use the
+-- Neovim defaults: grr, gri, grt)
 map("n", "gd", vim.lsp.buf.definition, { desc = "Go to Definition" })
 map("n", "gD", vim.lsp.buf.declaration, { desc = "Go to Declaration" })
-map("n", "gi", vim.lsp.buf.implementation, { desc = "Go to Implementation" })
-map("n", "gr", vim.lsp.buf.references, { desc = "Go to References" })
-map("n", "gt", vim.lsp.buf.type_definition, { desc = "Go to Type Definition" })
 
 -- Documentation
 map("n", "K", vim.lsp.buf.hover, { desc = "Hover Documentation" })

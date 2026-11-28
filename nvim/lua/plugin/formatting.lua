@@ -21,12 +21,12 @@ conform.setup({
 		astro = { "prettier" },
 	},
 	format_on_save = {
-		lsp_fallback = false,
+		lsp_format = "never",
 		async = false,
 		timeout_ms = 1000,
 	},
 })
 
-vim.keymap.set({ "n", "v" }, "<leader>f", function()
+vim.keymap.set({ "n", "v" }, "<leader>cf", function()
 	conform.format({ timeout_ms = 1000 })
 end, { desc = "Format file or selection" })
